@@ -12,6 +12,7 @@ import { createSensors } from './js/sensors.js';
 import { createSimulation } from './js/simulation.js';
 import { createML } from './js/ml.js';
 import { createAudio } from './js/audio.js';
+import { createMqttConnection } from './js/mqtt.js';
 import { formatTime } from './js/utils.js';
 
 // ---------- Renderer / scene / camera ----------
@@ -47,8 +48,60 @@ const parking = createParking(scene);
 const sensors = createSensors(scene);
 const audio = createAudio();
 
+// Optional local config (gitignored). Overrides js/mqtt-config.js template.
+async function loadLocalMqttConfig() {
+  return new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = 'js/mqtt-config.local.js';
+    s.onload = resolve;
+    s.onerror = resolve;
+    document.head.appendChild(s);
+  });
+}
+
 const sim = createSimulation({ scene, parking, sensors, audio });
 const ml = createML();
+
+// --- MQTT / HiveMQ Cloud (optional — requires js/mqtt-config.js credentials)
+const brokerPill = document.getElementById('brokerPill');
+function setBrokerPill(s) {
+  if (!brokerPill) return;
+  const map = {
+    'not-configured': ['non configuré', '⟁ Cloud : non configuré'],
+    connecting: ['connecting', '⟁ Cloud : connexion…'],
+    connected: ['connected', '⟁ Cloud : connecté ✅'],
+    disconnected: ['disconnected', '⟁ Cloud : déconnecté ❌'],
+    error: ['error', '⟁ Cloud : erreur ❌'],
+  };
+  const [cls, label] = map[s] || ['', '?'];
+  brokerPill.className = 'db-pill ' + cls;
+  brokerPill.textContent = label;
+}
+function onState(s) { setBrokerPill(s); }
+function onAlertFromCloud(a) {
+  if (a && a.msg) toast(`Alerte cloud : ${a.msg}`, 'warn');
+}
+let mqttClient = null;
+loadLocalMqttConfig().then(() => {
+  mqttClient = createMqttConnection({ onState, onPrediction: () => {}, onAlert: onAlertFromCloud });
+  mqttClient.connect();
+});
+function publishTelemetry() {
+  if (!mqttClient || !mqttClient.isConnected()) return;
+  const c = state.counts();
+  mqttClient.publishTelemetry({
+    free: c.free, occupied: c.occupied, reserved: c.reserved, total: c.total,
+    occupation: Math.round(state.sensors.occupation), light: Math.round(state.sensors.light),
+    temp: Number(state.sensors.climate.temp.toFixed(1)), humidity: Math.round(state.sensors.climate.humidity),
+  });
+}
+let lastTelemetry = 0;
+function throttledTelemetry() {
+  const now = Date.now();
+  if (now - lastTelemetry < 1500) return;
+  lastTelemetry = now;
+  publishTelemetry();
+}
 
 // ---------- Interaction ----------
 let selected = null;
@@ -119,7 +172,8 @@ function renderStats() {
     <div class="stat-chip"><div class="num">${c.total}</div><div class="lbl">Total</div></div>
   `;
 }
-bus.on('counts-changed', renderStats);
+bus.on('counts-changed', () => { renderStats(); throttledTelemetry(); });
+bus.on('prediction-changed', (p) => { mqttClient?.publishPrediction(p); });
 bus.on('spots-changed', () => {
   renderStats();
   if (selected != null) { const s = parking.spots[selected]; if (s) refreshSpotPanel(s, s.state); }
@@ -139,7 +193,7 @@ function renderSensors() {
     <li><span class="s-name"><span class="s-dot" style="background:#${col}; box-shadow:0 0 6px #${col}"></span>${n}</span><span class="s-val">${v}</span></li>
   `).join('');
 }
-bus.on('sensors-changed', renderSensors);
+bus.on('sensors-changed', () => { renderSensors(); throttledTelemetry(); });
 
 function renderPrediction() {
   const p = state.prediction;
@@ -160,7 +214,11 @@ function renderRFID() {
   else if (r.status === 'denied') el.textContent = `✗ Badge inconnu — accès refusé`;
   else el.textContent = 'En attente de badge…';
 }
-bus.on('rfid-changed', renderRFID);
+bus.on('rfid-changed', (r) => {
+  renderRFID();
+  if (r && r.status === 'denied') mqttClient?.publishAlert({ msg: 'Badge inconnu', role: r.role || 'unknown' });
+  if (r && r.status === 'granted') mqttClient?.publishRFID(r.role, 'granted');
+});
 
 function refreshSpotPanel(spot3, logic) {
   if (selected == null) { hud.spotPanel.classList.remove('visible'); return; }

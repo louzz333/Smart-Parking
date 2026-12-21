@@ -26,7 +26,10 @@
         <p>Projet 05 — IoT &amp; ML · Dashboard temps réel</p>
       </div>
     </div>
-    <div class="hud-stats" id="hudStats"></div>
+    <div class="hud-stats">
+      <span class="db-pill" id="brokerPill" title="État de la liaison HiveMQ Cloud (voir docs/mqtt-hivemq.md)">⟁ Cloud : non configuré</span>
+      <div class="hud-stats-inner" id="hudStats"></div>
+    </div>
   </header>
 
   <!-- Left panel: counts + RFID + tests -->
@@ -96,6 +99,8 @@
     </div>
   </div>
 
+  <script src="vendor/mqtt.min.js"></script>
+  <script src="js/mqtt-config.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>
