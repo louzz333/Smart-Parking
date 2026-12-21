@@ -4,7 +4,7 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/jsm/controls/OrbitControls.js';
-import { CONFIG } from './js/config.js';
+import { CONFIG, TOTAL_SPOTS } from './js/config.js';
 import { state, bus } from './js/state.js';
 import { createLighting } from './js/lighting.js';
 import { createParking } from './js/parking.js';
@@ -156,6 +156,9 @@ const hud = {
   mlRF: $('mlRF'),
   mlMae: $('mlMae'),
   mlRmse: $('mlRmse'),
+  mlMaePersist: $('mlMaePersist'),
+  mlRmsePersist: $('mlRmsePersist'),
+  mlGain: $('mlGain'),
   mlHistory: $('mlHistory'),
   toastStack: $('toastStack'),
   spotPanel: $('spotPanel'),
@@ -202,7 +205,11 @@ function renderPrediction() {
   hud.mlRF.textContent = `${Math.round(p.rf)}`;
   hud.mlMae.textContent = p.mae ? p.mae.toFixed(2) : '—';
   hud.mlRmse.textContent = p.rmse ? p.rmse.toFixed(2) : '—';
-  hud.mlHistory.innerHTML = (p.history || []).slice(-18).map((v) => `<div class="bar" title="${v} libres" style="height:${(v / CONFIG.columns * CONFIG.rows) * 100}%"></div>`).join('');
+  if (hud.mlMaePersist) hud.mlMaePersist.textContent = p.maePersist ? p.maePersist.toFixed(2) : '—';
+  if (hud.mlRmsePersist) hud.mlRmsePersist.textContent = p.rmsePersist ? p.rmsePersist.toFixed(2) : '—';
+  const gain = (p.maePersist && p.mae) ? Math.max(0, Math.round((1 - p.mae / p.maePersist) * 100)) : null;
+  if (hud.mlGain) hud.mlGain.textContent = gain == null ? '—' : `-${gain} % vs persistance`;
+  hud.mlHistory.innerHTML = (p.history || []).slice(-18).map((v) => `<div class="bar" title="${v} libres" style="height:${(v / TOTAL_SPOTS) * 100}%"></div>`).join('');
 }
 bus.on('prediction-changed', renderPrediction);
 
