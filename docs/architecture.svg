@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 520" width="1500" height="520" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="1500" height="520" fill="#0a1220"/>
+<text x="30" y="45" font-size="28" font-weight="800" fill="#e8f0fa" letter-spacing="1.5">SMART PARKING — ARCHITECTURE DE RÉFÉRENCE</text>
+<text x="30" y="70" font-size="13" fill="#8fa3b8">I.1 cahier des charges · Capteurs → Acquisition → ESP32 → MQTT/TLS → Backend+BDD → Ingestion+ML → Dashboard</text>
+
+
+
+<rect x="60" y="150" width="150" height="170" rx="16" fill="#101b29" stroke="#f39c12" stroke-width="2.5"/>
+<text x="135.0" y="188" font-size="14" font-weight="800" fill="#f39c12" text-anchor="middle">CAPTEURS</text>
+
+
+<text x="135.0" y="224" font-size="12" fill="#c4d6e6" text-anchor="middle">HC-SR04 · IR</text>
+<text x="135.0" y="246" font-size="12" fill="#c4d6e6" text-anchor="middle">PIR · LDR</text>
+<text x="135.0" y="268" font-size="12" fill="#c4d6e6" text-anchor="middle">DHT22 · contact</text>
+
+<line x1="216" y1="235" x2="269" y2="235" stroke="#9fb3c8" stroke-width="2" marker-end="url(#arr)"/>
+
+
+<rect x="275" y="150" width="150" height="170" rx="16" fill="#101b29" stroke="#9b59b6" stroke-width="2.5"/>
+<text x="350.0" y="188" font-size="14" font-weight="800" fill="#9b59b6" text-anchor="middle">ACQUISITION</text>
+
+<text x="350.0" y="224" font-size="12" fill="#c4d6e6" text-anchor="middle">ADC / digit.</text>
+<text x="350.0" y="246" font-size="12" fill="#c4d6e6" text-anchor="middle">réglage seuils</text>
+<text x="350.0" y="268" font-size="12" fill="#c4d6e6" text-anchor="middle">règles locales</text>
+
+<line x1="431" y1="235" x2="494" y2="235" stroke="#9fb3c8" stroke-width="2" marker-end="url(#arr)"/>
+
+
+<rect x="500" y="150" width="150" height="170" rx="16" fill="#101b29" stroke="#00d2ff" stroke-width="2.5"/>
+<text x="575.0" y="188" font-size="14" font-weight="800" fill="#00d2ff" text-anchor="middle">ESP32 / Pi</text>
+
+<text x="575.0" y="224" font-size="12" fill="#c4d6e6" text-anchor="middle">Edge · WiFi</text>
+<text x="575.0" y="246" font-size="12" fill="#c4d6e6" text-anchor="middle">règles locales</text>
+<text x="575.0" y="268" font-size="12" fill="#c4d6e6" text-anchor="middle">mode manuel</text>
+
+<line x1="656" y1="235" x2="719" y2="235" stroke="#9fb3c8" stroke-width="2" marker-end="url(#arr)"/>
+
+
+<rect x="725" y="150" width="150" height="170" rx="16" fill="#101b29" stroke="#3498db" stroke-width="2.5"/>
+<text x="800.0" y="188" font-size="14" font-weight="800" fill="#3498db" text-anchor="middle">MQTT / TLS</text>
+
+<text x="800.0" y="224" font-size="12" fill="#c4d6e6" text-anchor="middle">telemetry</text>
+<text x="800.0" y="246" font-size="12" fill="#c4d6e6" text-anchor="middle">status · alerts</text>
+<text x="800.0" y="268" font-size="12" fill="#c4d6e6" text-anchor="middle">commands · predictions</text>
+
+<line x1="881" y1="235" x2="944" y2="235" stroke="#9fb3c8" stroke-width="2" marker-end="url(#arr)"/>
+
+
+<rect x="950" y="150" width="150" height="170" rx="16" fill="#101b29" stroke="#2ecc71" stroke-width="2.5"/>
+<text x="1025.0" y="188" font-size="14" font-weight="800" fill="#2ecc71" text-anchor="middle">BACKEND+BDD</text>
+
+<text x="1025.0" y="224" font-size="12" fill="#c4d6e6" text-anchor="middle">ingestion</text>
+<text x="1025.0" y="246" font-size="12" fill="#c4d6e6" text-anchor="middle">modèle data</text>
+<text x="1025.0" y="268" font-size="12" fill="#c4d6e6" text-anchor="middle">persistence historique</text>
+
+<line x1="1106" y1="235" x2="1169" y2="235" stroke="#9fb3c8" stroke-width="2" marker-end="url(#arr)"/>
+
+
+<rect x="1175" y="150" width="150" height="170" rx="16" fill="#101b29" stroke="#e67e22" stroke-width="2.5"/>
+<text x="1250.0" y="188" font-size="14" font-weight="800" fill="#e67e22" text-anchor="middle">ML + DASHBOARD</text>
+
+<text x="1250.0" y="224" font-size="12" fill="#c4d6e6" text-anchor="middle">Random Forest</text>
+<text x="1250.0" y="246" font-size="12" fill="#c4d6e6" text-anchor="middle">persist · MAE/RMSE</text>
+<text x="1250.0" y="268" font-size="12" fill="#c4d6e6" text-anchor="middle">dashboard HTTPS</text>
+
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+  <path d="M 0 0 L 10 5 L 0 10 z" fill="#9fb3c8"/>
+</marker></defs>
+
+
+<line x1="1175" y1="235" x2="1290" y2="235" stroke="#9fb3c8" stroke-width="2" marker-end="url(#arr)"/>
+<text x="1165" y="239" font-size="0" fill="none"></text>
+
+<rect x="60" y="360" width="1380" height="85" rx="16" fill="#101b29" stroke="#00d2ff" stroke-width="2"/>
+<text x="750" y="392" font-size="13" font-weight="700" fill="#dff0fa" text-anchor="middle">Commandes (inverse flux) : ACL + contrôle des droits · ack de réception · rules Edge garder la priorité</text>
+<text x="750" y="418" font-size="11" fill="#8fa3b8" text-anchor="middle">Last Will + reconnexion + ACL par appareil · TLS + validation de certificats · aucun secret dans le repo</text>
+
+<text x="750" y="480" font-size="11" fill="#8fa3b8" text-anchor="middle">Backend : Mosquitto/FastAPI ou AWS IoT Core → Lambda → DynamoDB · Dashboard : réponse HTTPS + MQTT via WebSocket 8884</text>
+</svg>

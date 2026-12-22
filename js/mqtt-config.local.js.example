@@ -1,0 +1,11 @@
+// Copy this file to js/mqtt-config.local.js (gitignored — never commit it)
+// and fill in your HiveMQ Cloud broker.
+// The local file overrides js/mqtt-config.js (the committed template).
+window.MQTT_CONFIG = {
+  brokerUrl: 'wss://votre-cluster.s1.eu.hivemq.cloud/mqtt',
+  username: 'votre-username',
+  password: 'votre-password',
+  baseTopic: 'iot/groupe05',
+  clientId: 'smart-parking-dashboard',
+  qos: 1,
+};
