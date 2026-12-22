@@ -1,0 +1,18 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Parking City</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;overflow:hidden;font:600 17px 'Barlow Condensed',Arial Narrow,sans-serif;color:#fff;text-shadow:0 2px 0 #000a}
+div.h{position:fixed;background:#140f2399;padding:8px 14px}
+#top{right:12px;top:12px;text-align:right}#free{font:italic 800 56px 'Barlow Condensed',sans-serif;color:#8dff9a}
+#map{position:fixed;left:12px;bottom:12px;border:4px solid #000b;border-radius:50%;width:170px;height:170px}
+#data{left:12px;top:12px;width:230px;white-space:pre-line}
+#msg{left:50%;top:18%;transform:translateX(-50%);font:italic 800 34px 'Barlow Condensed',sans-serif;display:none}
+#bar{position:fixed;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:55%}
+button{font:inherit;color:#fff;background:#140f23cc;border:2px solid #ffb347;padding:6px 12px;cursor:pointer}
+button:hover,button:focus-visible{background:#ff5e7e}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head><body>
+<div class="h" id="top"><div id="free"></div><div id="ml"></div><div id="players"></div></div>
+<div class="h" id="data"></div><div class="h" id="msg"></div><canvas id="map" width="170" height="170"></canvas><div id="bar"></div>
+<script src="vendor/mqtt.min.js"></script><script src="js/mqtt-config.js"></script><script src="js/mqtt-config.local.js" onerror="this.remove()"></script>
+<script type="module" src="city.js"></script></body></html>

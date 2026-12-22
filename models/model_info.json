@@ -1,0 +1,41 @@
+{
+  "model": "SmartParkingRandomForest",
+  "version": "1.0.0",
+  "task": "regression",
+  "target": "free_spots_future",
+  "horizon_minutes": 30,
+  "algorithm": "RandomForestRegressor(300 trees, max_depth=8, min_samples_leaf=2, standard scaler)",
+  "features": [
+    "free_spots",
+    "free_avg3",
+    "free_avg5",
+    "free_trend",
+    "hour_sin",
+    "hour_cos",
+    "dayofweek",
+    "weekday",
+    "entries_recent",
+    "exits_recent"
+  ],
+  "target_description": "Nombre de places libres après 30 minutes",
+  "split": "chronological 70/15/15 (train/val/test) — no shuffle",
+  "synthetic_data": true,
+  "dataset": {
+    "file": "dataset/smart_parking_dataset.csv",
+    "rows": 2877,
+    "source": "synthetic"
+  },
+  "dataset_sha256": "4a67540fe24c39ebbcf60d8b4dc6b24a3a3e3ecda5f7de85e1ca2a6e73cc5eb5",
+  "metrics_test": {
+    "mae": 1.62010607301135,
+    "rmse": 2.0373327445432885,
+    "persistence_mae": 1.8935185185185186,
+    "persistence_rmse": 2.3950179771999855
+  },
+  "metrics_val": {
+    "mae": 1.5714370511920814,
+    "rmse": 1.9087693697822017
+  },
+  "trained_at": "2026-12-21 21:37:51",
+  "seed": 42
+}

@@ -1,0 +1,374 @@
+{
+ "version": 1,
+ "author": "Smart Parking \u2014 Projet 05 IoT & ML",
+ "editor": "wokwi",
+ "parts": [
+  {
+   "type": "wokwi-esp32-devkit-v1",
+   "id": "esp",
+   "top": 0,
+   "left": 0,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-hc-sr04",
+   "id": "hcsr",
+   "top": -95,
+   "left": -120,
+   "attrs": {
+    "distance": "50"
+   }
+  },
+  {
+   "type": "wokwi-pir-motion-sensor",
+   "id": "pir",
+   "top": -95,
+   "left": 395,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-photoresistor-sensor",
+   "id": "ldr",
+   "top": 300,
+   "left": -150,
+   "attrs": {
+    "value": "500"
+   }
+  },
+  {
+   "type": "wokwi-dht22",
+   "id": "dht",
+   "top": 300,
+   "left": 130,
+   "attrs": {
+    "temperature": "24.5",
+    "humidity": "55"
+   }
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "contact",
+   "top": 605,
+   "left": -120,
+   "attrs": {
+    "bounce": "0"
+   }
+  },
+  {
+   "type": "board-mfrc522",
+   "id": "rfid",
+   "top": 1045,
+   "left": -60,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-lcd1602",
+   "id": "lcd",
+   "top": -40,
+   "left": 395,
+   "attrs": {
+    "pins": "i2c",
+    "i2cAddress": "0x27"
+   }
+  },
+  {
+   "type": "wokwi-servo",
+   "id": "servo",
+   "top": 420,
+   "left": 395,
+   "attrs": {
+    "angle": "0"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "led",
+   "top": 645,
+   "left": 300,
+   "attrs": {
+    "color": "green"
+   }
+  },
+  {
+   "type": "wokwi-buzzer",
+   "id": "buzzer",
+   "top": 825,
+   "left": 395,
+   "attrs": {
+    "mode": "smooth",
+    "volume": "1.0"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "r1",
+   "top": 645,
+   "left": 120,
+   "attrs": {
+    "value": "330"
+   }
+  },
+  {
+   "type": "wokwi-pushbutton",
+   "id": "ir",
+   "top": 180,
+   "left": -150,
+   "attrs": {
+    "color": "blue",
+    "label": "IR entree"
+   }
+  },
+  {
+   "type": "wokwi-pushbutton",
+   "id": "exit",
+   "top": 250,
+   "left": -150,
+   "attrs": {
+    "color": "red",
+    "label": "Sortie"
+   }
+  }
+ ],
+ "connections": [
+  [
+   "esp:TX0",
+   "$serialMonitor:RX",
+   "",
+   []
+  ],
+  [
+   "esp:RX0",
+   "$serialMonitor:TX",
+   "",
+   []
+  ],
+  [
+   "esp:D5",
+   "hcsr:TRIG",
+   "orange",
+   []
+  ],
+  [
+   "esp:D18",
+   "hcsr:ECHO",
+   "orange",
+   []
+  ],
+  [
+   "esp:VIN",
+   "hcsr:VCC",
+   "red",
+   []
+  ],
+  [
+   "esp:GND.1",
+   "hcsr:GND",
+   "black",
+   []
+  ],
+  [
+   "esp:D13",
+   "pir:OUT",
+   "yellow",
+   []
+  ],
+  [
+   "esp:3V3",
+   "pir:VCC",
+   "red",
+   []
+  ],
+  [
+   "esp:GND.1",
+   "pir:GND",
+   "black",
+   []
+  ],
+  [
+   "esp:D34",
+   "ldr:AO",
+   "green",
+   []
+  ],
+  [
+   "esp:3V3",
+   "ldr:VCC",
+   "red",
+   []
+  ],
+  [
+   "esp:GND.1",
+   "ldr:GND",
+   "black",
+   []
+  ],
+  [
+   "esp:D4",
+   "dht:SDA",
+   "purple",
+   []
+  ],
+  [
+   "esp:3V3",
+   "dht:VCC",
+   "red",
+   []
+  ],
+  [
+   "esp:GND.1",
+   "dht:GND",
+   "black",
+   []
+  ],
+  [
+   "esp:D33",
+   "contact:2",
+   "white",
+   []
+  ],
+  [
+   "contact:1",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "esp:D26",
+   "rfid:SDA",
+   "orange",
+   []
+  ],
+  [
+   "esp:D23",
+   "rfid:SCK",
+   "red",
+   []
+  ],
+  [
+   "esp:D19",
+   "rfid:MISO",
+   "white",
+   []
+  ],
+  [
+   "esp:D21",
+   "rfid:MOSI",
+   "brown",
+   []
+  ],
+  [
+   "esp:D25",
+   "rfid:RST",
+   "cyan",
+   []
+  ],
+  [
+   "esp:3V3",
+   "rfid:3.3V",
+   "red",
+   []
+  ],
+  [
+   "esp:GND.1",
+   "rfid:GND",
+   "black",
+   []
+  ],
+  [
+   "esp:RX2",
+   "lcd:SDA",
+   "blue",
+   []
+  ],
+  [
+   "esp:TX2",
+   "lcd:SCL",
+   "purple",
+   []
+  ],
+  [
+   "esp:VIN",
+   "lcd:VCC",
+   "red",
+   []
+  ],
+  [
+   "esp:GND.1",
+   "lcd:GND",
+   "black",
+   []
+  ],
+  [
+   "esp:D27",
+   "servo:PWM",
+   "yellow",
+   []
+  ],
+  [
+   "esp:VIN",
+   "servo:V+",
+   "red",
+   []
+  ],
+  [
+   "esp:GND.1",
+   "servo:GND",
+   "black",
+   []
+  ],
+  [
+   "esp:D22",
+   "r1:1",
+   "green",
+   []
+  ],
+  [
+   "r1:2",
+   "led:A",
+   "green",
+   []
+  ],
+  [
+   "led:C",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "esp:D14",
+   "buzzer:2",
+   "red",
+   []
+  ],
+  [
+   "buzzer:1",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "esp:D32",
+   "ir:1.l",
+   "green",
+   []
+  ],
+  [
+   "ir:2.l",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "esp:D15",
+   "exit:1.l",
+   "green",
+   []
+  ],
+  [
+   "exit:2.l",
+   "esp:GND.1",
+   "black",
+   []
+  ]
+ ]
+}
