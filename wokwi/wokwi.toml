@@ -1,7 +1,0 @@
-# Wokwi — Smart Parking (Projet 05)
-# Cible : ESP32 DevKit V1 (Wokwi, wokwi-esp32-devkit-v1)
-# Firmware produit par `pio run` (PlatformIO) dans .pio/build/esp32doit-devkit-v1/
-[wokwi]
-version = 1
-firmware = '.pio/build/esp32doit-devkit-v1/firmware.bin'
-elf = '.pio/build/esp32doit-devkit-v1/firmware.elf'

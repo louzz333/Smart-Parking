@@ -1,126 +1,18 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Parking — 3D Interactive IoT Scene</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300d2ff'/%3E%3Ctext x='16' y='24' font-size='20' font-weight='800' text-anchor='middle' fill='%23061020' font-family='system-ui'%3EP%3C/text%3E%3C/svg%3E" />
-  <meta name="description" content="Smart Parking — interactive 3D IoT scene (Three.js): parking intelligent, capteurs, RFID, prédiction ML" />
-  <link rel="stylesheet" href="styles.css" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "./vendor/three.module.js"
-      }
-    }
-  </script>
-</head>
-<body>
-  <canvas id="scene"></canvas>
-
-  <!-- Top bar: brand + live counts + cloud status -->
-  <header class="hud-top">
-    <div class="brand">
-      <span class="brand-dot"></span>
-      <div>
-        <h1>SMART PARKING</h1>
-        <p>Projet 05 — IoT &amp; ML · Dashboard temps réel</p>
-      </div>
-    </div>
-    <div class="hud-stats">
-      <span class="db-pill not-configured" id="brokerPill" title="État de la liaison HiveMQ Cloud (voir docs/mqtt-hivemq.md)">⟁ Cloud : non configuré</span>
-      <div class="hud-stats-inner" id="hudStats"></div>
-    </div>
-  </header>
-
-  <!-- Main bottom dock: only the essentials -->
-  <div class="dock" id="dock">
-    <div class="dock-group">
-      <button id="btnCarIn" class="btn btn-green">Entrée ▲</button>
-      <button id="btnCarOut" class="btn btn-orange">Sortie ▼</button>
-      <button id="btnAuto" class="btn btn-violet">Mode auto</button>
-      <button id="btnReset" class="btn btn-ghost">Réinitialiser</button>
-    </div>
-    <div class="dock-sep"></div>
-    <div class="dock-group">
-      <button id="btnDay" class="btn btn-sun">Jour</button>
-      <button id="btnNight" class="btn btn-moon">Nuit</button>
-    </div>
-    <div class="dock-sep"></div>
-    <div class="dock-group">
-      <button id="btnMore" class="btn btn-ghost">RFID &amp; Tests ▾</button>
-      <button id="btnInfo" class="btn btn-ghost">ℹ︎ Données</button>
-    </div>
-    <div class="legend">
-      <span><i class="dot free"></i>Libre</span>
-      <span><i class="dot occ"></i>Occupée</span>
-      <span><i class="dot res"></i>Réservée</span>
-    </div>
-  </div>
-
-  <!-- Secondary dock: RFID + cahier tests (hidden until opened) -->
-  <div class="dock dock-secondary" id="dockSecondary" hidden>
-    <div class="dock-group">
-      <span class="dock-label">RFID</span>
-      <button id="btnSubscriber" class="btn btn-cyan">Abonné</button>
-      <button id="btnManager" class="btn btn-blue">Gestionnaire</button>
-      <button id="btnUnknown" class="btn btn-red">Badge inconnu</button>
-    </div>
-    <div class="dock-sep"></div>
-    <div class="dock-group">
-      <span class="dock-label">Tests du cahier</span>
-      <button id="btnTestFull" class="btn btn-red">Parking plein</button>
-      <button id="btnTestFree" class="btn btn-green">Place libérée</button>
-      <button id="btnTestUnknown" class="btn btn-dark">Badge inconnu</button>
-    </div>
-  </div>
-
-  <!-- Slide-in drawer with sensors + RFID + ML (hidden until opened) -->
-  <aside class="drawer" id="infoDrawer" hidden>
-    <div class="drawer-head">
-      <span>Données temps réel</span>
-      <button class="drawer-close" id="btnInfoClose" aria-label="Fermer">✕</button>
-    </div>
-    <section class="card">
-      <h2>Capteurs <span class="live-dot"></span></h2>
-      <ul class="sensor-list" id="sensorList"></ul>
-    </section>
-    <section class="card">
-      <h2>RFID</h2>
-      <div class="rfid-status idle" id="rfidStatus">En attente de badge…</div>
-    </section>
-    <section class="card">
-      <h2>Prédiction ML (+30 min)</h2>
-      <div class="ml-grid">
-        <div class="ml-metric"><span>Actuel</span><strong id="mlCurrent">—</strong></div>
-        <div class="ml-metric"><span>Persistance</span><strong id="mlPersistence">—</strong></div>
-        <div class="ml-metric"><span>Random Forest</span><strong id="mlRF">—</strong></div>
-      </div>
-      <div class="ml-metrics">
-        <span><em>RF</em> MAE <strong id="mlMae">—</strong> · RMSE <strong id="mlRmse">—</strong></span>
-        <span class="ml-persist"><em>Persist.</em> MAE <strong id="mlMaePersist">—</strong> · RMSE <strong id="mlRmsePersist">—</strong></span>
-      </div>
-      <div class="ml-gain">Gain RF: <strong id="mlGain">—</strong></div>
-      <div class="ml-history" id="mlHistory"></div>
-    </section>
-  </aside>
-
-  <!-- Spot detail panel (appears when a spot is clicked) -->
-  <div class="spot-panel" id="spotPanel">
-    <h3 id="spotTitle">—</h3>
-    <div id="spotBody" class="spot-body">—</div>
-    <div class="btn-grid">
-      <button id="btnReserve" class="btn btn-violet">Réserver</button>
-      <button id="btnFree" class="btn btn-green">Libérer</button>
-    </div>
-  </div>
-
-  <!-- Bottom hint + toasts -->
-  <div class="hint">Cliquez une place pour la réserver · glissez pour tourner · molette pour zoomer</div>
-  <div class="toast-stack" id="toastStack"></div>
-
-  <script src="vendor/mqtt.min.js"></script>
-  <script src="js/mqtt-config.js"></script>
-  <script type="module" src="main.js"></script>
-</body>
-</html>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Parking City</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;overflow:hidden;font:600 17px 'Barlow Condensed',Arial Narrow,sans-serif;color:#fff;text-shadow:0 2px 0 #000a}
+div.h{position:fixed;background:#140f2399;padding:8px 14px}
+#top{right:12px;top:12px;text-align:right}#free{font:italic 800 56px 'Barlow Condensed',sans-serif;color:#8dff9a}
+#map{position:fixed;left:12px;bottom:12px;border:4px solid #000b;border-radius:50%;width:170px;height:170px}
+#data{left:12px;top:12px;width:230px;white-space:pre-line}
+#msg{left:50%;top:18%;transform:translateX(-50%);font:italic 800 34px 'Barlow Condensed',sans-serif;display:none}
+#bar{position:fixed;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:55%}
+button{font:inherit;color:#fff;background:#140f23cc;border:2px solid #ffb347;padding:6px 12px;cursor:pointer}
+button:hover,button:focus-visible{background:#ff5e7e}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head><body>
+<div class="h" id="top"><div id="free"></div><div id="ml"></div><div id="players"></div></div>
+<div class="h" id="data"></div><div class="h" id="msg"></div><canvas id="map" width="170" height="170"></canvas><div id="bar"></div>
+<script src="vendor/mqtt.min.js"></script><script src="js/mqtt-config.js"></script><script src="js/mqtt-config.local.js" onerror="this.remove()"></script>
+<script type="module" src="city.js"></script></body></html>

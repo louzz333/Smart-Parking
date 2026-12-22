@@ -1,5 +1,5 @@
-# Libraries used by the Wokwi project (listed for the Wokwi web IDE).
-# For PlatformIO, the equivalent deps live in platformio.ini.
-miguelbalboa/MFRC522      # RFID
-adafruit/LiquidCrystal I2C# LCD I2C
-adafruit/DHT sensor library for ESPx# DHT22
+MFRC522
+LiquidCrystal I2C
+DHT sensor library
+Adafruit Unified Sensor
+ESP32Servo
